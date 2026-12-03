@@ -79,7 +79,7 @@ same native-compatible QGIS interpreter, then check resolved Core/server
 versions before running the native acceptance above. Do not reuse an existing
 QGIS GUI session or workspace containing user scenes.
 
-`docs/requirements-validation.txt` pins the current 0.20.41 runtime. To rehearse
+`docs/requirements-validation-0.20.41.txt` preserves the historical 0.20.41 runtime pins. To rehearse
 a 0.20.39 baseline with `scripts/package_lifecycle.py`, pass
 `--baseline-requirements docs/requirements-validation-0.20.39.txt`; the upgrade
 stage uses the current validation requirements with the final 0.20.41 wheel.

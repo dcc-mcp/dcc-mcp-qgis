@@ -13,10 +13,18 @@ that commit requires new source and installed-wheel native acceptance; prior
 results do not qualify changed code. See the
 [runtime upgrade record](RUNTIME_UPGRADE_0_20_41.md).
 
+The 0.22.2 candidate was separately exercised on an isolated PC8 Linux
+container (Debian 13, QGIS 3.40.6-Bratislava, Qt5, Python 3.13.5, MCP SDK
+2.2.0). The freshly installed wheel passed all 123 tests and the live SDK
+workflow: editable QGZ/GPKG, geometry and style readback, identical PNG after
+reopen, and clean deregistration/shutdown. Windows Python 3.10.19 passed
+75 portable tests and skipped 48 native/platform cases. These results are
+limited to the measured profiles; they are not a release or global CI claim.
+
 ## Runtime qualification versus measured acceptance
 
 - Startup-admitted API family: Linux, QGIS 3.40.x, Qt5, Python 3.10–3.13,
-  dcc-mcp-core and dcc-mcp-server exactly 0.20.41
+  dcc-mcp-core and dcc-mcp-server exactly 0.22.2
 - Historical native measured combination: QGIS 3.40.6-Bratislava, Qt 5.15.15, system Python
   3.13.5, Core/server 0.20.39, official MCP SDK 2.2.0, protocol 2025-06-18
 - Other admitted patch/Python combinations: not measured; native CI must prove

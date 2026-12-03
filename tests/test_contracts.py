@@ -147,7 +147,7 @@ def test_capability_tool_needs_no_qgis():
     assert result["success"] is True
     assert result["context"]["mode"] == "owned_headless"
     profile = result["context"]["supported_profile"]
-    assert profile["core"] == profile["server"] == "0.20.41"
+    assert profile["core"] == profile["server"] == "0.22.2"
     assert profile["native_acceptance_profile"] == {"core": "0.20.39", "server": "0.20.39"}
     assert profile["validated_qgis"] == "3.40.6-Bratislava"
     assert profile["current_runtime_native_verified"] is False
@@ -267,8 +267,8 @@ def test_supported_runtime_profile(override):
         qt_version="5.15.15",
         system="Linux",
         python=(3, 13, 5),
-        core="0.20.41",
-        server="0.20.41",
+        core="0.22.2",
+        server="0.22.2",
     )
     values.update(override)
     assert check_profile(**values)["platform"] == "Linux"
@@ -296,8 +296,8 @@ def test_unsupported_runtime_refused(override):
         qt_version="5.15.15",
         system="Linux",
         python=(3, 13, 5),
-        core="0.20.41",
-        server="0.20.41",
+        core="0.22.2",
+        server="0.22.2",
     )
     values.update(override)
     with pytest.raises(QgisError, match="Runtime"):
