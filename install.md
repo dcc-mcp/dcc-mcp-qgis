@@ -9,7 +9,7 @@ released artifact URL. Do not run an invented automated installer command.
 
 ## Supported configuration
 
-This candidate requires DCC-MCP Core/Server exactly 0.20.41. Its native profile
+This candidate requires DCC-MCP Core/Server exactly 0.22.2. Its native profile
 has not been revalidated. The historical tested profile was Linux, QGIS 3.40.6,
 system Python 3.13.5 and Core/Server 0.20.39; it remains historical evidence.
 See the [runtime upgrade and rollback](docs/RUNTIME_UPGRADE_0_20_41.md).
@@ -45,7 +45,7 @@ The adapter defaults to Core `gateway_port=0` and disabled gateway failover.
 Use the direct loopback MCP URL from the endpoint file. On the historical
 Core 0.20.39 artifact, disabling the gateway also yielded no FileRegistry
 instance ID. Endpoint-file discovery, listener behavior and shutdown need native
-revalidation on 0.20.41. External gateway enrollment and network exposure are
+revalidation on 0.22.2. External gateway enrollment and network exposure are
 not validated or enabled by this adapter.
 
 Paths in domain tools are workspace-relative. The endpoint file is an

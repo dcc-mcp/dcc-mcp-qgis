@@ -22,6 +22,27 @@ def test_lazy_package_import():
     subprocess.run([sys.executable, "-c", command], check=True)
 
 
+def test_readme_documents_standard_cli_path():
+    readme = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
+
+    assert "## Install and enable" in readme
+    for command in (
+        "dccmcp --version",
+        "dccmcp dcc-types",
+        'dccmcp search --query "QGIS project" --dcc-type qgis',
+        "dccmcp mcp tools list --url <mcp_url>",
+    ):
+        assert command in readme
+    assert "development fallback, not the primary onboarding route" in readme
+
+
+def test_core_baseline_is_current():
+    pyproject = (Path(__file__).resolve().parents[1] / "pyproject.toml").read_text(encoding="utf-8")
+
+    assert "dcc-mcp-core==0.22.2" in pyproject
+    assert "dcc-mcp-core==0.20.41" not in pyproject
+
+
 def test_skill_manifests_and_canonical_shapes():
     from dcc_mcp_core import validate_skill
 
@@ -147,7 +168,7 @@ def test_capability_tool_needs_no_qgis():
     assert result["success"] is True
     assert result["context"]["mode"] == "owned_headless"
     profile = result["context"]["supported_profile"]
-    assert profile["core"] == profile["server"] == "0.20.41"
+    assert profile["core"] == profile["server"] == "0.22.2"
     assert profile["native_acceptance_profile"] == {"core": "0.20.39", "server": "0.20.39"}
     assert profile["validated_qgis"] == "3.40.6-Bratislava"
     assert profile["current_runtime_native_verified"] is False
@@ -267,8 +288,8 @@ def test_supported_runtime_profile(override):
         qt_version="5.15.15",
         system="Linux",
         python=(3, 13, 5),
-        core="0.20.41",
-        server="0.20.41",
+        core="0.22.2",
+        server="0.22.2",
     )
     values.update(override)
     assert check_profile(**values)["platform"] == "Linux"
@@ -296,8 +317,8 @@ def test_unsupported_runtime_refused(override):
         qt_version="5.15.15",
         system="Linux",
         python=(3, 13, 5),
-        core="0.20.41",
-        server="0.20.41",
+        core="0.22.2",
+        server="0.22.2",
     )
     values.update(override)
     with pytest.raises(QgisError, match="Runtime"):

@@ -20,7 +20,7 @@ def main(argv=None):
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     from dcc_mcp_core import capture_bootstrap_errors
 
-    with capture_bootstrap_errors("qgis", adapter_version=__version__, min_core_version="0.20.41"):
+    with capture_bootstrap_errors("qgis", adapter_version=__version__, min_core_version="0.22.2"):
         from .runtime import QgisSession
         from .server import QgisMcpServer
 
