@@ -22,6 +22,27 @@ def test_lazy_package_import():
     subprocess.run([sys.executable, "-c", command], check=True)
 
 
+def test_readme_documents_standard_cli_path():
+    readme = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
+
+    assert "## Install and enable" in readme
+    for command in (
+        "dccmcp --version",
+        "dccmcp dcc-types",
+        'dccmcp search --query "QGIS project" --dcc-type qgis',
+        "dccmcp mcp tools list --url <mcp_url>",
+    ):
+        assert command in readme
+    assert "development fallback, not the primary onboarding route" in readme
+
+
+def test_core_baseline_is_current():
+    pyproject = (Path(__file__).resolve().parents[1] / "pyproject.toml").read_text(encoding="utf-8")
+
+    assert "dcc-mcp-core==0.22.2" in pyproject
+    assert "dcc-mcp-core==0.20.41" not in pyproject
+
+
 def test_skill_manifests_and_canonical_shapes():
     from dcc_mcp_core import validate_skill
 

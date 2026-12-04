@@ -5,9 +5,25 @@
 
 Typed QGIS project and vector editing over MCP. This adapter owns a **new headless PyQGIS process** and an isolated project. It does not attach to or alter a running QGIS desktop session.
 
-## Quick start
+## Install and enable
 
-Use the Python supplied with QGIS. On a Linux distribution with `python3-qgis` already installed:
+The official `dccmcp` CLI is the standard installation and enablement path for DCC-MCP adapters. Install the public `dcc-mcp` Skill or the signed installer as described in the [official installation guide](https://github.com/dcc-mcp/dcc-mcp-core/blob/main/docs/guide/getting-started.md#installation). Older installations may provide `dcc-mcp` or `dcc-mcp-cli` as compatibility aliases; use the same arguments with whichever executable is available. Review the installer before running it, then confirm the executable:
+
+```sh
+npx --yes clawhub@0.23.1 install @loonghao/dcc-mcp
+dccmcp --version
+dccmcp dcc-types
+dccmcp list
+dccmcp search --query "QGIS project" --dcc-type qgis
+```
+
+Windows users can also use `winget install --id DccMcp.DccMcpCli --exact`; macOS users can use `brew tap dcc-mcp/tap && brew install dccmcp`. See the CLI repository for release assets and platform details.
+
+This adapter owns a headless PyQGIS process rather than attaching to QGIS Desktop, so the CLI controls the enabled instance and invokes its typed tools after the operator starts the process described below. Use the endpoint returned by that process with `dccmcp mcp initialize --url <mcp_url>` and `dccmcp mcp tools list --url <mcp_url>`; use the tool slug returned by `dccmcp search`. Bundled skills require Core/server 0.22.2. Manual dependency installation and the direct `dcc-mcp-qgis` executable remain a development fallback, not the primary onboarding route.
+
+## Development quick start
+
+For source development, use the Python supplied with QGIS. On a Linux distribution with `python3-qgis` already installed:
 
 ```sh
 /usr/bin/python3 -m venv --system-site-packages .venv
